@@ -14,7 +14,7 @@ Clinical Quality Language (CQL) is a high-level, domain-specific language focuse
 
 ---
 
-**Need help deciding or new to CQL?** Check out our [Getting Started Guide](Getting-Started) or [FAQ](FAQ)
+**Need help deciding or new to CQL?** Check out our [Getting Started Guide](Getting-Started-with-Clinical-Quality-Language) or [FAQ](FAQ)
 
 ---
 
