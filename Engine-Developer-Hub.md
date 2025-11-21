@@ -9,8 +9,6 @@
 <hr>
 <h2>Documentation Matrix</h2>
 
-## Documentation Matrix
-
 | **Type** | **Specification** | **Implementation Guidance** | **Model** | **Content** |
 |:---|:---|:---|:---|:---|
 | **HL7 Published** | • [FHIR CR](http://hl7.org/fhir/)<br>• [CQL](https://cql.hl7.org/)<br>• [Using CQL](http://hl7.org/fhir/uv/cql/)<br>• [QM IG](http://hl7.org/fhir/us/cqfmeasures/)<br>• [DEQM IG](http://hl7.org/fhir/us/davinci-deqm/) | • [FHIRHelpers](https://www.fhir.org/guides/cqf/common/Library-FHIRHelpers.html)<br>• [FHIRCommon](http://fhir.org/guides/cqf/common/)<br>• [CQL US](http://hl7.org/fhir/us/cql/) | • [US Core](http://hl7.org/fhir/us/core/)<br>• [QI-Core](http://hl7.org/fhir/us/qicore/)<br>• [CARIN BB](http://hl7.org/fhir/us/carin-bb/) | |
