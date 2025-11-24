@@ -35,6 +35,9 @@ Study and contribute to existing CQL engines:
 ### Testing & Conformance
 
 - **[CQL Test Suite](https://github.com/cqframework/cql-tests)** - Conformance test cases
+- **[CQL Test Runner](https://github.com/cqframework/cql-tests-runner/tree/main)** - Node.js app to run unit tests against any public-facing CQL Engine endpoint
+- **[CQL Test Results](https://github.com/cqframework/cql-tests-results)** - Repository of test results against known engines
+
 - **[CQL Translator](https://github.com/cqframework/clinical_quality_language)** - Reference translator/validator
 - **[HL7 Connectathons](https://www.hl7.org/events/fhir-connectathon/)** - Testing events
 
