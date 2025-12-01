@@ -11,7 +11,7 @@ Choose your path below to get started.
 | 📊 **Measure Developer** | ⚙️ **Engine Developer** | 👤 **Clinical Data Solution Implementer** |
 |:---|:---|:---|
 | Authoring quality measures and clinical decision support | Building CQL execution engines and infrastructure | Using CQL in implementation guides |
-| **[Start Here →](#-measure-developer-path)** | **[Start Here →](#%EF%B8%8F-engine-developer-path)** | **[Start Here →](#-cql-user-path)** |
+| **[Start Here →](#-measure-developer-path)** | **[Start Here →](#%EF%B8%8F-engine-developer-path)** | **[Start Here →](#-Clinical-Data-Solution-Implementer)** |
 
 ---
 
