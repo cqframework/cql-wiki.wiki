@@ -8,7 +8,7 @@ Choose your path below to get started.
 
 ## 🎯 Choose Your Path
 
-| 📊 **Measure Developer** | ⚙️ **Engine Developer** | 👤 **CQL User** |
+| 📊 **Measure Developer** | ⚙️ **Engine Developer** | 👤 **Clinical Data Solution Implementer** |
 |:---|:---|:---|
 | Authoring quality measures and clinical decision support | Building CQL execution engines and infrastructure | Using CQL in implementation guides |
 | **[Start Here →](#-measure-developer-path)** | **[Start Here →](#%EF%B8%8F-engine-developer-path)** | **[Start Here →](#-cql-user-path)** |
@@ -51,7 +51,7 @@ Choose your path below to get started.
 
 ---
 
-## 👤 CQL User Path
+## 👤Clinical Data Solution Implementer
 
 > **Goal:** Understand and implement CQL logic from implementation guides like Da Vinci and HEDIS
 
@@ -65,7 +65,7 @@ Choose your path below to get started.
 | **4** | **Validate and test** | Use IG test cases • Verify data requirements • Check expected outcomes |
 | **5** | **Get support** | [Da Vinci Project](http://hl7.org/fhir/us/davinci/) • [chat.fhir.org #cql](https://chat.fhir.org/#narrow/stream/179220-cql) • [eCQI Resource Center](https://ecqi.healthit.gov/) |
 
-**Ready to dive deeper?** [→ Go to CQL User Hub](CQL-User-Hub)
+**Ready to dive deeper?** [→ Go to Clinical Data Solution Implementers](Clinical-Data-Solution-Implementers)
 
 ---
 
@@ -198,7 +198,7 @@ CQL works with different healthcare data models:
 Choose your path above to access role-specific resources and guidance:
 - **[Measure Developer Hub](Measure-Developer-Hub)** - Authoring measures and CDS
 - **[Engine Developer Hub](Engine-Developer-Hub)** - Building CQL engines
-- **[CQL User Hub](CQL-User-Hub)** - Using CQL in IGs
+- **[Clinical Data Solution Implementers](Clinical-Data-Solution-Implementers)** - Using CQL for measuring clinical outcomes
 
 ---
 
