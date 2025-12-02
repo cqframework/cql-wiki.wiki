@@ -33,6 +33,7 @@
 <p><strong>Watch key overview sessions</strong></p>
 <ul>
 <li><a href="https://www.ncqa.org/videos/digital-quality-transition-update-may-2025/">Digital Quality Transition Update</a></li>
+<li><a href="https://www.ncqa.org/videos/hedis-core-implementation-guide-walkthrough/">HEDIS® Core Implementation Guide (IG) Walkthrough</a></li>
 <li><a href="https://www.ncqa.org/videos/digital-content-services-an-overview-for-measure-certification-customers/">DCS Overview</a></li>
 <li><a href="https://www.ncqa.org/videos/ncqa-digital-measure-execution-demo/">Digital Measure Execution Demo</a></li>
 </ul>
