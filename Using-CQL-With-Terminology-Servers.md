@@ -22,7 +22,7 @@ Smile CDR | Enterprise CDR with terminology | External vocabularies + remote del
 <p><strong>Questions about terminology in CQL?</strong></p>
 <ul>
 <li>💬 <a href="https://chat.fhir.org/#narrow/stream/179220-cql">CQL Zulip Chat</a></li>
-<li>📧 VSAC Support: https://www.nlm.nih.gov/vsac/support/index.html</li>
+<li>📧 <a href="https://www.nlm.nih.gov/vsac/support/index.html">VSAC Support</a></li>
 <li>📚 <a href="https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki">CQL Formatting &amp; Usage Wiki</a></li>
 </ul>
 <hr>
