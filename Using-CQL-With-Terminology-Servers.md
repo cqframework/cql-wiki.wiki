@@ -50,14 +50,14 @@ CQL quality measures rely on **value sets** (collections of codes like ICD-10, S
 
 | Terminology Server | Best For | Key Code Systems | License/Cost |
 |:---|:---|:---|:---|
-| **[[VSAC](https://vsac.nlm.nih.gov/)](https://vsac.nlm.nih.gov/)** (NLM) | US quality measures, eCQMs, HEDIS® | CMS/NCQA value sets, SNOMED CT, LOINC, ICD-10, RxNorm, CPT | Free (UMLS license required) |
-| **[[Snowstorm](https://github.com/IHTSDO/snowstorm)](https://github.com/IHTSDO/snowstorm)** | SNOMED CT hosting with FHIR API | SNOMED CT + loadable FHIR resources (ICD, LOINC) | Open source |
-| **[[HAPI FHIR JPA Server](https://hapifhir.io/)](https://hapifhir.io/)** | Custom terminology, flexible self-hosted | Any FHIR CodeSystem/ValueSet/ConceptMap | Open source |
-| **[[Ontoserver](https://www.ontoserver.csiro.au/)](https://www.ontoserver.csiro.au/)** | Enterprise with syndication | SNOMED CT (multi-edition), LOINC, national extensions | Commercial |
-| **[[LinuxForHealth FHIR Server](https://github.com/LinuxForHealth/FHIR)](https://github.com/LinuxForHealth/FHIR)** | IBM-backed open source option | Any FHIR-registered CodeSystem/ValueSet/ConceptMap | Open source |
-| **[[Smile CDR](https://smilecdr.com/)](https://smilecdr.com/)** | Enterprise CDR with terminology | External vocabularies + remote delegation | Commercial |
+| **[VSAC](https://vsac.nlm.nih.gov/)** (NLM) | US quality measures, eCQMs, HEDIS® | CMS/NCQA value sets, SNOMED CT, LOINC, ICD-10, RxNorm, CPT | Free (UMLS license required) |
+| **[Snowstorm](https://github.com/IHTSDO/snowstorm)** | SNOMED CT hosting with FHIR API | SNOMED CT + loadable FHIR resources (ICD, LOINC) | Open source |
+| **[HAPI FHIR JPA Server](https://hapifhir.io/)** | Custom terminology, flexible self-hosted | Any FHIR CodeSystem/ValueSet/ConceptMap | Open source |
+| **[Ontoserver](https://www.ontoserver.csiro.au/)** | Enterprise with syndication | SNOMED CT (multi-edition), LOINC, national extensions | Commercial |
+| **[LinuxForHealth FHIR Server](https://github.com/LinuxForHealth/FHIR)** | IBM-backed open source option | Any FHIR-registered CodeSystem/ValueSet/ConceptMap | Open source |
+| **[Smile CDR](https://smilecdr.com/)** | Enterprise CDR with terminology | External vocabularies + remote delegation | Commercial |
 
-**Most common for US quality measurement:** VSAC - requires free UMLS license
+**One of the most common for US quality measurement:** VSAC - requires free UMLS license
 
 ---
 
