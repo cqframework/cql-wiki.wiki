@@ -21,7 +21,7 @@
 #DRAFT: This page is still Draft#
 ## 🏗️ The Common Foundation: CQL Assets for FHIR
 
-[CQL Common Assets IG](https://hl7.org/fhir/us/cql/index.html)](https://hl7.org/fhir/us/cql/index.html) (HL7 FHIR Implementation Guide)
+[CQL Common Assets IG](https://hl7.org/fhir/us/cql/index.html) (HL7 FHIR Implementation Guide)
 
 This HL7 implementation guide is **the foundation** for all US-based FHIR + CQL implementations.
 
@@ -41,7 +41,7 @@ This HL7 implementation guide is **the foundation** for all US-based FHIR + CQL 
 Now that you understand the foundation, pick your program:
 
 ### 📊 Digital HEDIS® Implementation
-
+[NCQA® Digital HEDIS® Community Hub](NCQA®-Digital-HEDIS®-Community-Hub)
 
 **For:** Health plans, payer-focused vendors, HEDIS® implementers
 
@@ -81,59 +81,6 @@ Now that you understand the foundation, pick your program:
 - Clinical decision support patterns
 - Global health data standards
 - Implementation toolkit
-
----
-
-## 🚀 Your Implementation Journey
-
-### Step 1️⃣ : Learn CQL Basics
-
-**New to CQL?** Start here:
-
-**[[Getting Started Guide]](Getting-Started)** 
-
-**What you'll learn:**
-- How to read CQL logic 
-- Basic concepts: retrieving data, filtering, calculations
-- Common patterns in quality measures
-
----
-
-### Step 2️⃣ : Master the Foundation
-
-**[[CQL Common Assets for FHIR]](https://hl7.org/fhir/us/cql/index.html)**
-
-**Focus on:**
-- ✓ FHIRHelpers library - converts FHIR → CQL
-- ✓ Common retrieval and filtering patterns
-- ✓ Library versioning and dependencies
-
-⏱️ **Time investment:** 2-3 hours of reading and examples
-
----
-
-### Step 3️⃣ : Dive Into Your Program
-
-**Pick your program from the table above** and follow its specific guidance.
-
-| If You're Implementing... | Start Here |
-|:---|:---|
-| HEDIS® measures | [[Digital HEDIS® Hub](https://claude.ai/chat/Digital-HEDIS-Hub)](Digital-HEDIS-Hub) |
-| Hospital eCQMs | Coming soon |
-| WHO Guidelines | Coming soon |
-
----
-
-### Step 4️⃣ : Build Your Infrastructure
-
-**Checklist for successful implementation:**
-
-- [ ] **FHIR Data Layer** - Map your source data to required FHIR profiles
-- [ ] **CQL Engine** - Select and configure an execution engine ([[Engine Developer Hub](https://claude.ai/chat/Engine-Developer-Hub)](Engine-Developer-Hub))
-- [ ] **Test Data** - Create sample datasets for validation
-- [ ] **Measure Execution** - Run test measures and verify results
-- [ ] **Data Quality** - Validate completeness and accuracy
-- [ ] **Program Certification** - Meet program-specific requirements
 
 ---
 
@@ -205,8 +152,8 @@ Understanding the flow helps with troubleshooting:
 ## 💬 Community & Support
 
 **Get Help:**
-- 💬 **CQL Questions:** [[chat.fhir.org #cql](https://chat.fhir.org/#narrow/stream/179220-cql)](https://chat.fhir.org/#narrow/stream/179220-cql)
-- 🔧 **FHIR Questions:** [[chat.fhir.org #implementers](https://chat.fhir.org/#narrow/stream/179166-implementers)](https://chat.fhir.org/#narrow/stream/179166-implementers)
+- 💬 **CQL Questions:** [chat.fhir.org #cql](https://chat.fhir.org/#narrow/stream/179220-cql)
+- 🔧 **FHIR Questions:** [chat.fhir.org #implementers](https://chat.fhir.org/#narrow/stream/179166-implementers)
 - 📊 **Program-Specific:** Check individual program hubs for specialized support
 
 **Stay Connected:**
