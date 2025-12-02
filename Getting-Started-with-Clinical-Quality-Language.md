@@ -19,7 +19,7 @@ Choose your path below to get started.
 
 > **Goal:** Write CQL to define quality measure logic and clinical decision support rules
 
-### Your 5-Step Roadmap
+### Your 6-Step Roadmap
 
 | Step | Action | Resources |
 |:---:|:---|:---|
@@ -28,6 +28,7 @@ Choose your path below to get started.
 | **3** | **Study examples** | [Example Measures](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Example-Measures) • [Current eCQMs](https://ecqi.healthit.gov/ecqms) |
 | **4** | **Follow conventions** | [Formatting Guide](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Formatting-Conventions) • [Authoring Patterns](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns) |
 | **5** | **Get help** | [chat.fhir.org #cql](https://chat.fhir.org/#narrow/stream/179220-cql) • [Q&A Index](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Q&A-Index---All-Categories) |
+| **6** | **Using CQL with Terminology Services** |[Using CQL With Terminology Services](Using-CQL-With-Terminology-Servers)|
 
 **Ready to dive deeper?** [→ Go to Measure Developer Hub](Measure-Developer-Hub)
 
@@ -37,7 +38,7 @@ Choose your path below to get started.
 
 > **Goal:** Implement CQL parsers, evaluators, and execution infrastructure
 
-### Your 5-Step Roadmap
+### Your 6-Step Roadmap
 
 | Step | Action | Resources |
 |:---:|:---|:---|
@@ -45,7 +46,8 @@ Choose your path below to get started.
 | **2** | **Set up environment** | Clone reference implementation • [CQL Translator](https://github.com/cqframework/clinical_quality_language) |
 | **3** | **Build core features** | Start with data types → operators → retrieves → queries |
 | **4** | **Test conformance** | [CQL Test Suite](https://github.com/cqframework/cql-tests) • Run tests regularly |
-| **5** | **Join community** | [CQL Developers Stream](https://chat.fhir.org/#narrow/stream/179220-cql) • [HL7 Connectathons](https://www.hl7.org/events/fhir-connectathon/) • [GitHub Issues](https://github.com/cqframework/clinical_quality_language/issues) |
+| **5** | **Join community** | [CQL Developers Stream](https://chat.fhir.org/#narrow/stream/179220-cql) • [HL7 Connectathons]
+| **6** | **Using CQL with Terminology Services** |[Using CQL With Terminology Services](Using-CQL-With-Terminology-Servers)|(https://www.hl7.org/events/fhir-connectathon/) • [GitHub Issues](https://github.com/cqframework/clinical_quality_language/issues) |
 
 **Ready to dive deeper?** [→ Go to Engine Developer Hub](Engine-Developer-Hub)
 
@@ -55,7 +57,7 @@ Choose your path below to get started.
 
 > **Goal:** Understand and implement CQL logic from implementation guides like Da Vinci and HEDIS
 
-### Your 5-Step Roadmap
+### Your 6-Step Roadmap
 
 | Step | Action | Resources |
 |:---:|:---|:---|
@@ -63,7 +65,8 @@ Choose your path below to get started.
 | **2** | **Understand your IG** | Review clinical logic • Identify data elements • Understand populations |
 | **3** | **Choose tools** | Select [CQL Engine](#reference-implementations) • Set up data mapping • Test with samples |
 | **4** | **Validate and test** | Use IG test cases • Verify data requirements • Check expected outcomes |
-| **5** | **Get support** | [Da Vinci Project](http://hl7.org/fhir/us/davinci/) • [chat.fhir.org #cql](https://chat.fhir.org/#narrow/stream/179220-cql) • [eCQI Resource Center](https://ecqi.healthit.gov/) |
+| **5** | **Get support** | [Da Vinci Project](http://hl7.org/fhir/us/davinci/) • [chat.fhir.org #cql]
+| **6** | **Using CQL with Terminology Services** |[Using CQL With Terminology Services](Using-CQL-With-Terminology-Servers)|(https://chat.fhir.org/#narrow/stream/179220-cql) • [eCQI Resource Center](https://ecqi.healthit.gov/) |
 
 **Ready to dive deeper?** [→ Go to Clinical Data Solution Implementers](Clinical-Data-Solution-Implementers)
 
