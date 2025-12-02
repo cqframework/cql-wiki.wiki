@@ -18,236 +18,6 @@ Smile CDR | Enterprise CDR with terminology | External vocabularies + remote del
 
 
 <hr>
-<h2>Common Tasks</h2>
-<h3>1. Access a Value Set via FHIR API</h3>
-<p><strong>Get value set definition:</strong></p>
-<pre><code class="language-bash">GET https://cts.nlm.nih.gov/fhir/ValueSet/[VSAC_OID]
-</code></pre>
-<p><strong>Get expanded value set (all codes):</strong></p>
-<pre><code class="language-bash">GET https://cts.nlm.nih.gov/fhir/ValueSet/[VSAC_OID]/$expand
-</code></pre>
-<p><strong>Authentication:</strong> Use your UMLS API key with Basic Auth</p>
-<p><strong>Example with curl:</strong></p>
-<pre><code class="language-bash">curl -u apikey:YOUR_API_KEY \
-  "https://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001/\$expand"
-</code></pre>
-<h3>2. Declare Value Sets in CQL</h3>
-<pre><code class="language-cql">valueset "Diabetes": '2.16.840.1.113883.3.464.1003.103.12.1001'
-valueset "HbA1c Laboratory Test": '2.16.840.1.113883.3.464.1003.198.12.1013'
-</code></pre>
-<p><strong>With version (recommended for production):</strong></p>
-<pre><code class="language-cql">valueset "Diabetes": '2.16.840.1.113883.3.464.1003.103.12.1001' version '20230504'
-</code></pre>
-<h3>3. Use Value Sets in CQL Logic</h3>
-<pre><code class="language-cql">define "Has Diabetes":
-  exists([Condition: "Diabetes"])
-
-define "Recent HbA1c":
-  [Observation: "HbA1c Laboratory Test"] O
-    where O.issued during "Measurement Period"
-</code></pre>
-<h3>4. Load Terminology into HAPI FHIR Server</h3>
-<p><strong>Using hapi-fhir-cli:</strong></p>
-<pre><code class="language-bash"># Download HAPI FHIR CLI
-wget https://github.com/hapifhir/hapi-fhir/releases/latest/download/hapi-fhir-cli.jar
-
-# Upload terminology (e.g., SNOMED CT)
-java -jar hapi-fhir-cli.jar upload-terminology \
-  -d r4 \
-  -t http://localhost:8080/fhir \
-  -u snomed
-</code></pre>
-<h3>5. Configure CQL Engine for Terminology Service</h3>
-<p><strong>Example: Configure CQL execution engine</strong></p>
-<pre><code class="language-json">{
-  "terminologyService": {
-    "endpoint": "https://cts.nlm.nih.gov/fhir",
-    "auth": {
-      "type": "basic",
-      "username": "apikey",
-      "password": "YOUR_UMLS_API_KEY"
-    }
-  }
-}
-</code></pre>
-<p><strong>For local development:</strong></p>
-<pre><code class="language-json">{
-  "terminologyService": {
-    "endpoint": "http://localhost:8080/fhir"
-  }
-}
-</code></pre>
-<h3>6. Test Value Set Expansion</h3>
-<p><strong>Using FHIR REST directly:</strong></p>
-<pre><code class="language-bash"># Test if value set exists
-curl "http://localhost:8080/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001"
-
-# Expand to see all codes
-curl "http://localhost:8080/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001/\$expand"
-</code></pre>
-<h3>7. Remote Terminology Delegation (Smile CDR / HAPI)</h3>
-<p><strong>Configure remote terminology server:</strong>
-When you need to delegate terminology operations to an external server (e.g., VSAC) while maintaining local data:</p>
-<pre><code class="language-json">{
-  "remoteTerminologyServers": [
-    {
-      "id": "vsac",
-      "url": "https://cts.nlm.nih.gov/fhir",
-      "auth": "basic",
-      "username": "apikey",
-      "password": "YOUR_API_KEY"
-    }
-  ]
-}
-</code></pre>
-<hr>
-<h2>Testing Tools</h2>
-<p><strong><a href="https://www.antvaset.com/cql-testing-tool">CQL Testing Tool</a></strong> - Online tool that can expand value sets using VSAC while testing CQL</p>
-<hr>
-<h2>Terminology Server Options</h2>
-<h3>For US Quality Measurement</h3>
-<p><strong>VSAC (Value Set Authority Center)</strong> - National Library of Medicine</p>
-<ul>
-<li><strong>Best for:</strong> CMS eCQMs, HEDIS®, US quality measures</li>
-<li><strong>Access:</strong> https://vsac.nlm.nih.gov/ (requires free UMLS license)</li>
-<li><strong>API:</strong> https://cts.nlm.nih.gov/fhir/</li>
-<li><strong>Contains:</strong> Official CMS and NCQA value sets with SNOMED CT, LOINC, ICD-10, RxNorm, CPT</li>
-</ul>
-<h3>Open Source / Self-Hosted Options</h3>
-<p><strong>Snowstorm</strong> - SNOMED International</p>
-<ul>
-<li><strong>Best for:</strong> SNOMED CT hosting with FHIR API</li>
-<li><strong>Download:</strong> https://github.com/IHTSDO/snowstorm</li>
-<li><strong>Supports:</strong> SNOMED CT as primary; can load other code systems (ICD, LOINC) via FHIR or batch tooling</li>
-<li><strong>Docs:</strong>
-<ul>
-<li><a href="https://github.com/IHTSDO/snowstorm-x/blob/master/docs/using-the-fhir-api.md">FHIR API Usage Guide</a></li>
-<li><a href="https://tutorial.termx.org/en/snowstorm">Snowstorm Tutorial</a></li>
-</ul>
-</li>
-<li><strong>Quick Start:</strong> <code>docker run -d -p 8080:8080 snomedinternational/snowstorm:latest</code></li>
-</ul>
-<p><strong>Snowstorm X</strong> - FHIR-focused fork</p>
-<ul>
-<li><strong>Best for:</strong> SNOMED IPS (International Patient Summary) terminology</li>
-<li><strong>Download:</strong> https://github.com/IHTSDO/snowstorm-x</li>
-<li><strong>Docs:</strong> <a href="https://docs.snomed.org/implementation-guides/snomed-ips-terminology-implementation-guide/3-using-a-terminology-server">SNOMED IPS Implementation Guide</a></li>
-</ul>
-<p><strong>HAPI FHIR JPA Server</strong> - Open source</p>
-<ul>
-<li><strong>Best for:</strong> Loading custom terminology, flexible self-hosted solution</li>
-<li><strong>Download:</strong> https://github.com/hapifhir/hapi-fhir-jpaserver-starter</li>
-<li><strong>Supports:</strong> Any FHIR CodeSystem/ValueSet/ConceptMap you upload (commonly SNOMED CT, LOINC, ICD-10, RxNorm, UCUM)</li>
-<li><strong>Loading Terminology:</strong> Use <code>hapi-fhir-cli upload-terminology</code> command for bulk loading</li>
-<li><strong>Docs:</strong> <a href="https://hapifhir.io/hapi-fhir/docs/server_jpa/terminology.html">Terminology Module Documentation</a></li>
-<li><strong>Quick Start:</strong> <code>docker run -p 8080:8080 hapiproject/hapi:latest</code></li>
-</ul>
-<h3>Enterprise Solutions</h3>
-<p><strong>Ontoserver</strong> - CSIRO</p>
-<ul>
-<li><strong>Best for:</strong> Enterprise terminology management with syndication and content ingestion</li>
-<li><strong>Info:</strong> https://www.ontoserver.csiro.au/</li>
-<li><strong>Supports:</strong> SNOMED CT (multiple editions), LOINC, national extensions (e.g., pCLOCD, CCDD), custom terminologies via syndication</li>
-<li><strong>Docs:</strong>
-<ul>
-<li><a href="https://www.ontoserver.csiro.au/docs/5/">Docker Setup &amp; API</a></li>
-<li><a href="https://ontoserver-wp.csiro.au/technical-documentation/ontoserver-technical-documentation/syndication-and-content-ingestion/">Syndication &amp; Content Ingestion</a></li>
-</ul>
-</li>
-<li><strong>Note:</strong> Commercial product with enterprise features</li>
-</ul>
-<p><strong>Canada Health Infoway Terminology Server</strong> (Ontoserver-based)</p>
-<ul>
-<li><strong>Best for:</strong> Canadian implementations</li>
-<li><strong>Access:</strong> https://infocentral.infoway-inforoute.ca/en/tools/standards-tools/terminology-server</li>
-<li><strong>Supports:</strong> SNOMED CT Canada, pCLOCD (LOINC Canada), CCDD and other Canadian terminology artifacts as FHIR CodeSystem/ValueSet/ConceptMap</li>
-<li><strong>Docs:</strong> <a href="https://infocentral.infoway-inforoute.ca/en/tools/standards-tools/4146-terminology-server-fhir-api">FHIR API Documentation</a></li>
-</ul>
-<p><strong>LinuxForHealth FHIR Server</strong> (formerly IBM FHIR Server) - Open source</p>
-<ul>
-<li><strong>Best for:</strong> IBM-backed open source option with strong terminology support</li>
-<li><strong>Download:</strong> https://github.com/LinuxForHealth/FHIR</li>
-<li><strong>Supports:</strong> Any terminologies represented as FHIR CodeSystem/ValueSet/ConceptMap registered in its FHIR registry</li>
-<li><strong>Deployment:</strong> Available as WAR, ZIP, container, or Helm chart</li>
-<li><strong>Docs:</strong> <a href="https://linuxforhealth.github.io/FHIR/guides/FHIRTerminologyGuide/">FHIR Terminology Guide</a></li>
-<li><strong>Note:</strong> Includes standard clinical, lab, and medication code systems in examples</li>
-</ul>
-<p><strong>Smile CDR</strong> - Commercial with terminology module</p>
-<ul>
-<li><strong>Best for:</strong> Enterprise CDR with integrated terminology capabilities</li>
-<li><strong>Info:</strong> https://smilecdr.com</li>
-<li><strong>Supports:</strong> External vocabularies (SNOMED CT, LOINC, etc.) loaded via <code>upload-terminology</code>; can delegate to remote terminology servers</li>
-<li><strong>Docs:</strong>
-<ul>
-<li><a href="https://smilecdr.com/docs/terminology/introduction.html">Terminology Features Overview</a></li>
-<li><a href="https://smilecdr.com/docs/smileutil/upload_terminology.html">Loading Vocabularies</a></li>
-<li><a href="https://smilecdr.com/docs/validation_and_conformance/remote_terminology_services.html">Remote Terminology Services</a></li>
-</ul>
-</li>
-<li><strong>Note:</strong> Commercial product; trial available from vendor</li>
-</ul>
-<hr>
-<h2>Choosing a Terminology Server</h2>
-<h3>Decision Guide</h3>
-<p><strong>Working on US quality measures (eCQMs, HEDIS®)?</strong>
-→ <strong>VSAC</strong> is required. Get UMLS license immediately.</p>
-<p><strong>Need to self-host for development/testing?</strong>
-→ Start with <strong>HAPI FHIR JPA Server</strong> (easiest) or <strong>Snowstorm</strong> (if SNOMED-focused)</p>
-<p><strong>Building enterprise/production system?</strong>
-→ Consider <strong>Ontoserver</strong> or <strong>Smile CDR</strong> for commercial support</p>
-<p><strong>Need Canadian terminologies?</strong>
-→ Use <strong>Canada Health Infoway Terminology Server</strong></p>
-<p><strong>Working with IBM ecosystem?</strong>
-→ Explore <strong>LinuxForHealth FHIR Server</strong></p>
-<h3>Key Considerations</h3>
-<ol>
-<li><strong>Code System Coverage</strong>: Does it include the terminologies you need (SNOMED CT, LOINC, ICD-10, RxNorm)?</li>
-<li><strong>Deployment Model</strong>: Cloud-hosted vs self-hosted vs hybrid</li>
-<li><strong>License Requirements</strong>: UMLS license needed? Commercial licensing?</li>
-<li><strong>Support &amp; Maintenance</strong>: Open source community vs vendor support</li>
-<li><strong>Integration</strong>: FHIR API compliance, remote delegation capability</li>
-<li><strong>Scale</strong>: Development/testing vs production load requirements</li>
-</ol>
-<hr>
-<h2>Common Issues &amp; Troubleshooting</h2>
-<h3>Value Set Expansion Fails</h3>
-<p><strong>Symptom:</strong> CQL engine can't expand value sets</p>
-<ul>
-<li>✅ Check terminology server is accessible from CQL engine</li>
-<li>✅ Verify API authentication (UMLS API key for VSAC)</li>
-<li>✅ Confirm value set OID format: <code>2.16.840.1.113883...</code></li>
-<li>✅ Check value set exists in terminology server</li>
-</ul>
-<h3>Authentication Errors with VSAC</h3>
-<p><strong>Symptom:</strong> 401 Unauthorized responses</p>
-<ul>
-<li>✅ Regenerate API key in UMLS profile</li>
-<li>✅ Use Basic Auth format: <code>apikey:YOUR_API_KEY</code></li>
-<li>✅ Verify UMLS license is active and approved</li>
-</ul>
-<h3>Terminology Not Found</h3>
-<p><strong>Symptom:</strong> CodeSystem or ValueSet returns 404</p>
-<ul>
-<li>✅ HAPI/Snowstorm: Load terminology first using upload commands</li>
-<li>✅ VSAC: Verify value set published and not retired</li>
-<li>✅ Check correct terminology server endpoint in CQL engine config</li>
-</ul>
-<h3>Performance Issues</h3>
-<p><strong>Symptom:</strong> Slow value set expansion</p>
-<ul>
-<li>✅ Enable caching in CQL engine configuration</li>
-<li>✅ Pre-load/pre-expand commonly used value sets</li>
-<li>✅ Consider local terminology server vs remote VSAC calls</li>
-<li>✅ Use appropriate terminology server for scale (enterprise vs dev)</li>
-</ul>
-<h3>Version Mismatches</h3>
-<p><strong>Symptom:</strong> Different code counts than expected</p>
-<ul>
-<li>✅ Verify value set version in CQL matches terminology server version</li>
-<li>✅ VSAC: Check if using latest published version</li>
-<li>✅ Consider version-specific value set references</li>
-</ul>
-<hr>
 <h2>Where to Get Help</h2>
 <p><strong>Questions about terminology in CQL?</strong></p>
 <ul>
@@ -258,12 +28,12 @@ When you need to delegate terminology operations to an external server (e.g., VS
 <hr>
 <h2>Related Pages</h2>
 <ul>
-<li><a href="https://github.com/cqframework/cql-wiki/wiki/Getting-Started-with-Clinical-Quality-Language">Getting Started Guide</a> - New to CQL</li>
-<li><a href="https://github.com/cqframework/cql-wiki/wiki/Measure-Developer-Hub">Measure Developer Hub</a> - Authoring quality measures</li>
-<li><a href="https://github.com/cqframework/cql-wiki/wiki/Engine-Developer-Hub">Engine Developer Hub</a> - Implementing CQL engines</li>
+<li><a href="https://claude.ai/chat/Getting-Started">Getting Started Guide</a> - New to CQL</li>
+<li><a href="https://claude.ai/chat/Measure-Developer-Hub">Measure Developer Hub</a> - Authoring quality measures</li>
+<li><a href="https://claude.ai/chat/Engine-Developer-Hub">Engine Developer Hub</a> - Implementing CQL engines</li>
 </ul>
 <hr>
-<p><a href="https://github.com/cqframework/cql-wiki/wiki">← Back to Home</a></p></body></html><!--EndFragment-->
+<p><a href="https://claude.ai/chat/Home">← Back to Home</a></p></body></html><!--EndFragment-->
 </body>
 </html># Using CQL with Terminology Services
 
@@ -290,109 +60,19 @@ CQL quality measures rely on **value sets** (collections of codes like ICD-10, S
 
 ---
 
-## Quick Start: Your First 7 Days
+## Working with CQL and Terminology
 
-### Day 1-2: Get Access to Terminology
-1. **Sign up for UMLS/VSAC** (required for US quality measures)
-   - Register: https://uts.nlm.nih.gov/uts/signup-login
-   - Generate API key: Profile → "My Profile" → Generate API Key
-   - Test access: Try the VSAC browser at https://vsac.nlm.nih.gov/
+### How CQL Uses Terminology Services
 
-2. **Test your first API call**
-   ```bash
-   # Get a value set definition (replace with your API key)
-   curl -u apikey:YOUR_API_KEY \
-     "https://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001"
-   ```
+CQL doesn't store value sets - it references them by OID and relies on a terminology service to expand them at runtime. Your CQL engine needs to be configured to connect to a terminology service via FHIR API.
 
-### Day 3-4: Set Up Local Development
-1. **Install a local terminology server** (choose one):
-   - **HAPI FHIR JPA Server** (easiest): `docker pull hapiproject/hapi:latest`
-   - **Snowstorm** (SNOMED-focused): `docker pull snomedinternational/snowstorm:latest`
+**Basic workflow:**
+1. Declare value sets in CQL using their OID
+2. CQL engine calls terminology service's `$expand` operation
+3. Terminology service returns all codes in that value set
+4. CQL engine uses those codes to filter data
 
-2. **Load test terminology**
-   - HAPI: Use `hapi-fhir-cli upload-terminology` command
-   - Snowstorm: Load SNOMED RF2 files via API
-
-3. **Configure your CQL engine** to point to your terminology server
-
-### Day 5-7: Write and Test CQL
-1. **Create your first CQL with terminology**
-   ```cql
-   library MyFirstMeasure version '1.0.0'
-   
-   using FHIR version '4.0.1'
-   
-   valueset "Diabetes": '2.16.840.1.113883.3.464.1003.103.12.1001'
-   
-   define "Has Diabetes Diagnosis":
-     exists([Condition: "Diabetes"])
-   ```
-
-2. **Test with the [[CQL Testing Tool](https://www.antvaset.com/cql-testing-tool)](https://www.antvaset.com/cql-testing-tool)**
-   - Paste your CQL
-   - Connect to VSAC with your API key
-   - Verify value set expansion works
-
-3. **Common issues to check**:
-   - Value set OID format correct? (should be like `2.16.840.1...`)
-   - Terminology server accessible from your CQL engine?
-   - API authentication working?
-
----
-
-## Getting Access to VSAC
-
-**Required:** Free UMLS (Unified Medical Language System) license
-- **Sign up:** https://uts.nlm.nih.gov/uts/signup-login
-- **Get API Key:** After login, go to "My Profile" to generate your API key
-- **Use:** Required to access VSAC value sets via API or web interface
-
----
-
-## Key Resources
-
-### Official Documentation
-
-| Resource | What It Covers |
-|:---|:---|
-| **[[FHIR Terminology Service for VSAC](https://www.nlm.nih.gov/vsac/support/usingvsac/vsacfhirapi.html)](https://www.nlm.nih.gov/vsac/support/usingvsac/vsacfhirapi.html)** | REST API documentation for accessing VSAC |
-| **[[CQL Terminology in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Terminology-in-CQL)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Terminology-in-CQL)** | How to declare and use terminology in CQL |
-| **[[CQL Spec: Author's Guide](https://cql.hl7.org/02-authorsguide.html#terminology)](https://cql.hl7.org/02-authorsguide.html#terminology)** | Official CQL terminology syntax |
-
-### Tutorials & Examples
-
-| Resource | Format | Description |
-|:---|:---:|:---|
-| **[[Cooking with CQL - Terminology Session](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples)** | Written | Community examples and Q&A |
-| **[[FHIR 101: CQL and FHIR for eCQMs](https://ecqi.healthit.gov/sites/default/files/FHIR-101-Cooking-with-CQL-508.pdf)](https://ecqi.healthit.gov/sites/default/files/FHIR-101-Cooking-with-CQL-508.pdf)** | PDF/Slides | CMS tutorial on terminology with CQL |
-| **[[US Core Terminology Guide](https://www.hl7.org/fhir/us/core/terminology.html)](https://www.hl7.org/fhir/us/core/terminology.html)** | Web | How to access VSAC value sets via FHIR |
-
----
-
-## Common Tasks
-
-### 1. Access a Value Set via FHIR API
-
-**Get value set definition:**
-```bash
-GET https://cts.nlm.nih.gov/fhir/ValueSet/[VSAC_OID]
-```
-
-**Get expanded value set (all codes):**
-```bash
-GET https://cts.nlm.nih.gov/fhir/ValueSet/[VSAC_OID]/$expand
-```
-
-**Authentication:** Use your UMLS API key with Basic Auth
-
-**Example with curl:**
-```bash
-curl -u apikey:YOUR_API_KEY \
-  "https://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001/\$expand"
-```
-
-### 2. Declare Value Sets in CQL
+### Declaring Value Sets in CQL
 
 ```cql
 valueset "Diabetes": '2.16.840.1.113883.3.464.1003.103.12.1001'
@@ -404,7 +84,7 @@ valueset "HbA1c Laboratory Test": '2.16.840.1.113883.3.464.1003.198.12.1013'
 valueset "Diabetes": '2.16.840.1.113883.3.464.1003.103.12.1001' version '20230504'
 ```
 
-### 3. Use Value Sets in CQL Logic
+### Using Value Sets in CQL Logic
 
 ```cql
 define "Has Diabetes":
@@ -415,23 +95,13 @@ define "Recent HbA1c":
     where O.issued during "Measurement Period"
 ```
 
-### 4. Load Terminology into HAPI FHIR Server
+---
 
-**Using hapi-fhir-cli:**
-```bash
-# Download HAPI FHIR CLI
-wget https://github.com/hapifhir/hapi-fhir/releases/latest/download/hapi-fhir-cli.jar
+## Configuring Your CQL Engine
 
-# Upload terminology (e.g., SNOMED CT)
-java -jar hapi-fhir-cli.jar upload-terminology \
-  -d r4 \
-  -t http://localhost:8080/fhir \
-  -u snomed
-```
+Your CQL execution engine needs to know where to find terminology. Configuration varies by engine, but typically looks like:
 
-### 5. Configure CQL Engine for Terminology Service
-
-**Example: Configure CQL execution engine**
+**Connecting to VSAC:**
 ```json
 {
   "terminologyService": {
@@ -445,7 +115,7 @@ java -jar hapi-fhir-cli.jar upload-terminology \
 }
 ```
 
-**For local development:**
+**Connecting to local server:**
 ```json
 {
   "terminologyService": {
@@ -454,41 +124,137 @@ java -jar hapi-fhir-cli.jar upload-terminology \
 }
 ```
 
-### 6. Test Value Set Expansion
+---
 
-**Using FHIR REST directly:**
-```bash
-# Test if value set exists
-curl "http://localhost:8080/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001"
+## Getting Started by Use Case
 
-# Expand to see all codes
-curl "http://localhost:8080/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001/\$expand"
-```
+### US Quality Measures (eCQMs, HEDIS®)
 
-### 7. Remote Terminology Delegation (Smile CDR / HAPI)
+**You need: VSAC access**
 
-**Configure remote terminology server:**
-When you need to delegate terminology operations to an external server (e.g., VSAC) while maintaining local data:
+1. **Get UMLS license** (free, required)
+   - Register: https://uts.nlm.nih.gov/uts/signup-login
+   - Generate API key: Profile → "My Profile" → Generate API Key
 
-```json
-{
-  "remoteTerminologyServers": [
-    {
-      "id": "vsac",
-      "url": "https://cts.nlm.nih.gov/fhir",
-      "auth": "basic",
-      "username": "apikey",
-      "password": "YOUR_API_KEY"
-    }
-  ]
-}
-```
+2. **Test VSAC access**
+   ```bash
+   curl -u apikey:YOUR_API_KEY \
+     "https://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001"
+   ```
+
+3. **Configure your CQL engine** to point to `https://cts.nlm.nih.gov/fhir`
+
+4. **Write CQL** using VSAC value set OIDs
+
+**Key Resources:**
+- [[VSAC FHIR API Documentation](https://www.nlm.nih.gov/vsac/support/usingvsac/vsacfhirapi.html)](https://www.nlm.nih.gov/vsac/support/usingvsac/vsacfhirapi.html)
+- [[CQL Terminology Documentation](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Terminology-in-CQL)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Terminology-in-CQL)
 
 ---
 
-## Testing Tools
+### Development/Testing Without Production Access
 
-**[[CQL Testing Tool](https://www.antvaset.com/cql-testing-tool)](https://www.antvaset.com/cql-testing-tool)** - Online tool that can expand value sets using VSAC while testing CQL
+**You need: Local terminology server**
+
+**Option 1: HAPI FHIR JPA Server (easiest)**
+```bash
+# Start server
+docker run -p 8080:8080 hapiproject/hapi:latest
+
+# Load terminology
+wget https://github.com/hapifhir/hapi-fhir/releases/latest/download/hapi-fhir-cli.jar
+java -jar hapi-fhir-cli.jar upload-terminology \
+  -d r4 \
+  -t http://localhost:8080/fhir \
+  -u snomed
+```
+
+**Option 2: Snowstorm (SNOMED-focused)**
+```bash
+docker run -d -p 8080:8080 snomedinternational/snowstorm:latest
+```
+
+Configure your CQL engine to `http://localhost:8080/fhir` and test.
+
+---
+
+### Canadian Health Implementations
+
+**You need: Canada Health Infoway Terminology Server**
+
+- **Access:** https://infocentral.infoway-inforoute.ca/en/tools/standards-tools/terminology-server
+- **Includes:** SNOMED CT Canada, pCLOCD (LOINC Canada), CCDD
+- **API Docs:** [[FHIR API Documentation](https://infocentral.infoway-inforoute.ca/en/tools/standards-tools/4146-terminology-server-fhir-api)](https://infocentral.infoway-inforoute.ca/en/tools/standards-tools/4146-terminology-server-fhir-api)
+
+---
+
+### Enterprise Production Systems
+
+**You need: Commercial or enterprise-grade server**
+
+Consider **Ontoserver** or **Smile CDR** for:
+- Commercial support
+- SLA guarantees
+- Advanced features (syndication, remote delegation)
+- Enterprise scale
+
+See [[Terminology Server Options](https://claude.ai/chat/40b95749-582e-4ce4-b857-581599ae8ce5#terminology-server-options)](#terminology-server-options) section below for details.
+
+---
+
+## Testing Your Setup
+
+### Verify Terminology Server Access
+
+```bash
+# Test if server is accessible
+curl "http://your-server/fhir/metadata"
+
+# Test value set exists
+curl "http://your-server/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001"
+
+# Test value set expansion
+curl "http://your-server/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001/\$expand"
+```
+
+### Test CQL with Terminology
+
+1. Write simple CQL that uses a value set
+2. Execute against test data
+3. Verify value set expansion is working (check logs)
+4. Confirm correct codes are being matched
+
+**Testing tools:** TBD
+
+---
+
+## Common Issues & Solutions
+
+### Value Set Expansion Fails
+- ✅ Terminology server accessible from CQL engine?
+- ✅ API authentication configured correctly?
+- ✅ Value set OID format correct: `2.16.840.1.113883...`
+- ✅ Value set exists in your terminology server?
+
+### VSAC Authentication Errors (401)
+- ✅ Regenerate API key in UMLS profile
+- ✅ Use format: `apikey:YOUR_API_KEY` (not your username)
+- ✅ UMLS license active and approved?
+
+### Value Set Not Found (404)
+- ✅ **VSAC:** Value set published and not retired?
+- ✅ **Local server:** Did you load the terminology first?
+- ✅ Check correct endpoint in CQL engine config
+
+### Slow Performance
+- ✅ Enable caching in CQL engine
+- ✅ Pre-expand commonly used value sets
+- ✅ Use local server for development vs. remote VSAC
+
+### Different Code Counts Than Expected
+- ✅ Check value set version in CQL vs. server
+- ✅ VSAC: Using latest published version?
+- ✅ Use version-specific references in production
 
 ---
 
@@ -563,69 +329,23 @@ When you need to delegate terminology operations to an external server (e.g., VS
 
 ---
 
-## Choosing a Terminology Server
+## Additional Resources
 
-### Decision Guide
+### Official Documentation
 
-**Working on US quality measures (eCQMs, HEDIS®)?**
-→ **VSAC** is required. Get UMLS license immediately.
+| Resource | What It Covers |
+|:---|:---|
+| **[[CQL Spec: Author's Guide](https://cql.hl7.org/02-authorsguide.html#terminology)](https://cql.hl7.org/02-authorsguide.html#terminology)** | Official CQL terminology syntax |
+| **[[CQL Terminology in CQL](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Terminology-in-CQL)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Terminology-in-CQL)** | How to declare and use terminology in CQL |
+| **[[FHIR Terminology Service for VSAC](https://www.nlm.nih.gov/vsac/support/usingvsac/vsacfhirapi.html)](https://www.nlm.nih.gov/vsac/support/usingvsac/vsacfhirapi.html)** | REST API documentation for accessing VSAC |
 
-**Need to self-host for development/testing?**
-→ Start with **HAPI FHIR JPA Server** (easiest) or **Snowstorm** (if SNOMED-focused)
+### Tutorials & Examples
 
-**Building enterprise/production system?**
-→ Consider **Ontoserver** or **Smile CDR** for commercial support
-
-**Need Canadian terminologies?**
-→ Use **Canada Health Infoway Terminology Server**
-
-**Working with IBM ecosystem?**
-→ Explore **LinuxForHealth FHIR Server**
-
-### Key Considerations
-
-1. **Code System Coverage**: Does it include the terminologies you need (SNOMED CT, LOINC, ICD-10, RxNorm)?
-2. **Deployment Model**: Cloud-hosted vs self-hosted vs hybrid
-3. **License Requirements**: UMLS license needed? Commercial licensing?
-4. **Support & Maintenance**: Open source community vs vendor support
-5. **Integration**: FHIR API compliance, remote delegation capability
-6. **Scale**: Development/testing vs production load requirements
-
----
-
-## Common Issues & Troubleshooting
-
-### Value Set Expansion Fails
-**Symptom:** CQL engine can't expand value sets
-- ✅ Check terminology server is accessible from CQL engine
-- ✅ Verify API authentication (UMLS API key for VSAC)
-- ✅ Confirm value set OID format: `2.16.840.1.113883...`
-- ✅ Check value set exists in terminology server
-
-### Authentication Errors with VSAC
-**Symptom:** 401 Unauthorized responses
-- ✅ Regenerate API key in UMLS profile
-- ✅ Use Basic Auth format: `apikey:YOUR_API_KEY`
-- ✅ Verify UMLS license is active and approved
-
-### Terminology Not Found
-**Symptom:** CodeSystem or ValueSet returns 404
-- ✅ HAPI/Snowstorm: Load terminology first using upload commands
-- ✅ VSAC: Verify value set published and not retired
-- ✅ Check correct terminology server endpoint in CQL engine config
-
-### Performance Issues
-**Symptom:** Slow value set expansion
-- ✅ Enable caching in CQL engine configuration
-- ✅ Pre-load/pre-expand commonly used value sets
-- ✅ Consider local terminology server vs remote VSAC calls
-- ✅ Use appropriate terminology server for scale (enterprise vs dev)
-
-### Version Mismatches
-**Symptom:** Different code counts than expected
-- ✅ Verify value set version in CQL matches terminology server version
-- ✅ VSAC: Check if using latest published version
-- ✅ Consider version-specific value set references
+| Resource | Format | Description |
+|:---|:---:|:---|
+| **[[Cooking with CQL - Terminology Session](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples)** | Written | Community examples and Q&A |
+| **[[FHIR 101: CQL and FHIR for eCQMs](https://ecqi.healthit.gov/sites/default/files/FHIR-101-Cooking-with-CQL-508.pdf)](https://ecqi.healthit.gov/sites/default/files/FHIR-101-Cooking-with-CQL-508.pdf)** | PDF/Slides | CMS tutorial on terminology with CQL |
+| **[[US Core Terminology Guide](https://www.hl7.org/fhir/us/core/terminology.html)](https://www.hl7.org/fhir/us/core/terminology.html)** | Web | How to access VSAC value sets via FHIR |
 
 ---
 
@@ -640,10 +360,10 @@ When you need to delegate terminology operations to an external server (e.g., VS
 
 ## Related Pages
 
-- [Getting Started Guide](Getting-Started) - New to CQL
-- [Measure Developer Hub](Measure-Developer-Hub) - Authoring quality measures
-- [Engine Developer Hub](Engine-Developer-Hub) - Implementing CQL engines
+- [[Getting Started Guide](https://claude.ai/chat/Getting-Started)](Getting-Started) - New to CQL
+- [[Measure Developer Hub](https://claude.ai/chat/Measure-Developer-Hub)](Measure-Developer-Hub) - Authoring quality measures
+- [[Engine Developer Hub](https://claude.ai/chat/Engine-Developer-Hub)](Engine-Developer-Hub) - Implementing CQL engines
 
 ---
 
-[← Back to Home](Home)
+[[← Back to Home](https://claude.ai/chat/Home)](Home)
