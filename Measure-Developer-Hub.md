@@ -22,6 +22,7 @@
 <li>Watch: <a href="https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples">Cooking with CQL Session 63 - Beginning CQL</a></li>
 <li>Read: <a href="https://cql.hl7.org/">CQL Specification</a> - Start with Chapter 2 (Language Basics)</li>
 <li>Reference: <a href="https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/CheatSheet/CQL%20Cheat%20Sheet.pdf">CQL Cheat Sheet</a></li>
+<li>Reference: <a href="https://github.com/cqframework/cql-wiki/wiki/Using-CQL-With-Terminology-Servers">Using CQL With Terminology Services
 </ul>
 </li>
 <li>
