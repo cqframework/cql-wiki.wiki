@@ -171,11 +171,10 @@ Understanding the flow helps with troubleshooting:
 
 | Hub | When to Use It |
 |:---|:---|
-| **[[👤 CQL User Hub](https://claude.ai/chat/CQL-User-Hub)](CQL-User-Hub)** | Learning to read and understand CQL |
-| **[[⚙️ Engine Developer Hub](https://claude.ai/chat/Engine-Developer-Hub)](Engine-Developer-Hub)** | Building CQL execution engines |
-| **[[📊 Measure Developer Hub](https://claude.ai/chat/Measure-Developer-Hub)](Measure-Developer-Hub)** | Authoring new quality measures |
-| **[[🚀 Getting Started](https://claude.ai/chat/Getting-Started)](Getting-Started)** | Brand new to CQL |
+| **[⚙️ Engine Developer Hub](Engine-Developer-Hub)** | Building CQL execution engines |
+| **[📊 Measure Developer Hub](Measure-Developer-Hub)** | Authoring new quality measures |
+| **[🚀 Getting Started](Getting-Started)** | Brand new to CQL |
 
 ---
 
-[[← Back to Home](https://claude.ai/chat/Home)](Home)
+[← Back to Home](Home)
