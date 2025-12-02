@@ -28,12 +28,13 @@ Smile CDR | Enterprise CDR with terminology | External vocabularies + remote del
 <hr>
 <h2>Related Pages</h2>
 <ul>
-<li><a href="https://claude.ai/chat/Getting-Started">Getting Started Guide</a> - New to CQL</li>
-<li><a href="https://claude.ai/chat/Measure-Developer-Hub">Measure Developer Hub</a> - Authoring quality measures</li>
-<li><a href="https://claude.ai/chat/Engine-Developer-Hub">Engine Developer Hub</a> - Implementing CQL engines</li>
+<li><a href="https://github.com/cqframework/cql-wiki/wiki/Getting-Started-with-Clinical-Quality-Language">Getting Started Guide</a> - New to CQL</li>
+<li><a href="https://github.com/cqframework/cql-wiki/wiki/Measure-Developer-Hub">Measure Developer Hub</a> - Authoring quality measures</li>
+<li><a href="https://github.com/cqframework/cql-wiki/wiki/Engine-Developer-Hub">Engine Developer Hub</a> - Implementing CQL engines</li>
+<li><a href="https://github.com/cqframework/cql-wiki/wiki/Clinical-Data-Solution-Implementers"> - Clinical Data Solution Implementers Hub</li>
 </ul>
 <hr>
-<p><a href="https://claude.ai/chat/Home">← Back to Home</a></p></body></html><!--EndFragment-->
+<p><a href="https://github.com/cqframework/cql-wiki/wiki">← Back to Home</a></p></body></html><!--EndFragment-->
 </body>
 </html># Using CQL with Terminology Services
 
@@ -198,7 +199,7 @@ Consider **Ontoserver** or **Smile CDR** for:
 - Advanced features (syndication, remote delegation)
 - Enterprise scale
 
-See [[Terminology Server Options](https://claude.ai/chat/40b95749-582e-4ce4-b857-581599ae8ce5#terminology-server-options)](#terminology-server-options) section below for details.
+See [Terminology Server Options](#terminology-server-options) section below for details.
 
 ---
 
@@ -360,10 +361,11 @@ curl "http://your-server/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001/
 
 ## Related Pages
 
-- [[Getting Started Guide](https://claude.ai/chat/Getting-Started)](Getting-Started) - New to CQL
-- [[Measure Developer Hub](https://claude.ai/chat/Measure-Developer-Hub)](Measure-Developer-Hub) - Authoring quality measures
-- [[Engine Developer Hub](https://claude.ai/chat/Engine-Developer-Hub)](Engine-Developer-Hub) - Implementing CQL engines
+- [Getting Started Guide](Getting-Started-with-Clinical-Quality-Language) - New to CQL
+- [Measure Developer Hub](Measure-Developer-Hub) - Authoring quality measures
+- [Engine Developer Hub](Engine-Developer-Hub) - Implementing CQL engines
+- [Clinical Data Solution Implementer](Clinical-Data-Solution-Implementers) - Users that want to implement CQL in their solutions
 
 ---
 
-[[← Back to Home](https://claude.ai/chat/Home)](Home)
+[← Back to Home](Home)
