@@ -1,7 +1,7 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>📊 Digital HEDIS® Hub--DRAFT Content</h1>
-<p>Welcome to the Digital HEDIS® community hub. This page orients implementers, plans, vendors, and partners to key concepts, timelines, and resources for NCQA's digital quality transition.</p>
+<p>Welcome to the unofficial Digital HEDIS® community hub. This page is intended to orient clients implementers, plans, vendors, and partners to key concepts, timelines, and resources for NCQA's digital quality transition. The official documentation can be found on the NCQA site</p>
 <hr>
 <h2>Getting Started</h2>
 <h3>New to Digital HEDIS®?</h3>
