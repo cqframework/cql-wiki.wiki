@@ -4,7 +4,8 @@ Clinical Quality Language (CQL) is a high-level, domain-specific language focuse
 
 **[View Full Specification](https://cql.hl7.org/index.html)**
 
-
+## About This Knowledge Hub
+This wiki is supported, in large part, by the [**Digital Quality Implementers Community (DQIC)**](https://dqic.atlassian.net).  The DQIC is a collaborative consensus-based effort to develop, advance, and standardize tools and platforms that make digital quality measurement possible. Our visionis to attract the leading experts and organizations in the sector to enable rapid advancement of a consensus agreed upon approach to a quality enablement layer for the country to ensure consistency across disparate solutions. 
 
 ## 🎯 Choose Your Path
 
