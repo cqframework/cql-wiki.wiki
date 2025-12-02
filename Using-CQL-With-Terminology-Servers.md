@@ -640,10 +640,10 @@ When you need to delegate terminology operations to an external server (e.g., VS
 
 ## Related Pages
 
-- [[Getting Started Guide](Getting-Started) - New to CQL
-- [[Measure Developer Hub](Measure-Developer-Hub) - Authoring quality measures
-- [[Engine Developer Hub]((Engine-Developer-Hub) - Implementing CQL engines
+- [Getting Started Guide](Getting-Started) - New to CQL
+- [Measure Developer Hub](Measure-Developer-Hub) - Authoring quality measures
+- [Engine Developer Hub](Engine-Developer-Hub) - Implementing CQL engines
 
 ---
 
-[[← Back to Home](Home)
+[← Back to Home](Home)
