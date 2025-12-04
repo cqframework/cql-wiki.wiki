@@ -147,17 +147,13 @@
 
 Resource | What You'll Find
 -- | --
-HEDIS® Digital Quality Measures | Official overview of dQMs and packaging model
-HEDIS® & Future of HEDIS® | HEDIS® evolution and digital roadmap
-Digital Quality Measures Overview | Definition and scope of digital quality
-DCS Customer Handbook (PDF) | Eligibility, FHIR requirements, implementation
-Digital Quality Transition | Program for integrating digital HEDIS®
-Digital HEDIS® Reporting Guidance | Timelines and reporting expectations
-Data Quality in Digital World | Automated data quality assessment
-Getting Started with dQMs | Practical guide to modernizing measurement
-NCQA Digital HEDIS® Directory | Organizations implementing digital HEDIS®
-Understanding Digital HEDIS® | Key terms and concepts explained
-
+[HEDIS® Digital Quality Measures](https://www.ncqa.org/hedis/the-future-of-hedis/digital-measures/) | Official overview of dQMs and packaging model
+[HEDIS® & Future of HEDIS®](https://www.ncqa.org/hedis/the-future-of-hedis/) | HEDIS® evolution and digital roadmap
+[Digital Quality Measures Overview](https://www.ncqa.org/resources/digital-quality-measures-overview/) | Definition and scope of digital quality
+[DCS Customer Handbook](https://wpcdn.ncqa.org/www-prod/NCQA1289-0425-Digital-Content-Services-Customer-Handbook.pdf) (PDF) | Eligibility, FHIR requirements, implementation
+[Digital Quality Transition](https://www.ncqa.org/digital-quality-transition/) | Program for integrating digital HEDIS®
+[Digital HEDIS® Reporting Guidance](https://www.ncqa.org/blog/ncqa-shares-new-guidance-for-digital-hedis-reporting/) | Timelines and reporting expectations
+[Improving Data Quality in Digital World](https://www.ncqa.org/blog/improving-hedis-data-quality-in-a-digital-world/) | Automated data quality assessment
 
 <hr>
 <h2>CQL Resources for HEDIS® Implementers</h2>
