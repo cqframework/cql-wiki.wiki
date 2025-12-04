@@ -178,7 +178,7 @@ Understanding Digital HEDIS® | Key terms and concepts explained
 </ul>
 <p><strong>Start Here:</strong></p>
 <ol>
-<li><a href="https://claude.ai/chat/Getting-Started">Getting Started Guide</a> - Choose "CQL User Path"</li>
+<li><a href="https://github.com/cqframework/cql-wiki/wiki/Getting-Started-with-Clinical-Quality-Language">Getting Started Guide</a> - Choose "CQL User Path"</li>
 <li><a href="https://www.ncqa.org/resources/intro-to-cql/">Introduction to CQL</a></li>
 <li><a href="https://www.ncqa.org/resources/clinical-quality-language-and-cql-engines-the-basics/">CQL and CQL Engines: The Basics</a></li>
 <li><a href="https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/CheatSheet/CQL%20Cheat%20Sheet.pdf">CQL Cheat Sheet</a></li>
@@ -227,12 +227,13 @@ Understanding Digital HEDIS® | Key terms and concepts explained
 <h2>Related Hubs</h2>
 <p>Depending on your role, you may also find these hubs useful:</p>
 <ul>
-<li><strong><a href="https://claude.ai/chat/CQL-User-Hub">CQL User Hub</a></strong> - For understanding CQL in implementation guides</li>
-<li><strong><a href="https://claude.ai/chat/Measure-Developer-Hub">Measure Developer Hub</a></strong> - For authoring quality measures</li>
-<li><strong><a href="https://claude.ai/chat/Getting-Started">Getting Started</a></strong> - For CQL basics</li>
+<li><strong><a href="https://github.com/cqframework/cql-wiki/wiki/Clinical-Data-Solution-Implementers">Clinical Data Solution Implementers</a></strong> - For understanding CQL in implementation guides</li>
+<li><strong><a href="https://github.com/cqframework/cql-wiki/wiki/Measure-Developer-Hub">Measure Developer Hub</a></strong> - For authoring quality measures</li>
+<li><strong><a href="https://github.com/cqframework/cql-wiki/wiki/Engine-Developer-Hub">Engine Developer Hub</a></strong> - For authoring quality measures</li>
+<li><strong><a href="https://github.com/cqframework/cql-wiki/wiki/Getting-Started-with-Clinical-Quality-Language">Getting Started</a></strong> - For CQL basics</li>
 </ul>
 <hr>
-<p><a href="https://claude.ai/chat/Home">← Back to Home</a></p></body></html><!--EndFragment-->
+<p><a href="https://github.com/cqframework/cql-wiki/wiki">← Back to Home</a></p></body></html><!--EndFragment-->
 </body>
 </html># 📊 Digital HEDIS® Hub
 
@@ -414,7 +415,7 @@ For detailed implementation steps, see the [[DCS Customer Handbook](https://wpcd
 | **1** | Review [[DCS Customer Handbook](https://wpcdn.ncqa.org/www-prod/NCQA1289-0425-Digital-Content-Services-Customer-Handbook.pdf)](https://wpcdn.ncqa.org/www-prod/NCQA1289-0425-Digital-Content-Services-Customer-Handbook.pdf) |
 | **2** | Watch [[DCS Overview](https://www.ncqa.org/videos/digital-content-services-an-overview-for-measure-certification-customers/)](https://www.ncqa.org/videos/digital-content-services-an-overview-for-measure-certification-customers/) and [[Execution Demo](https://www.ncqa.org/videos/ncqa-digital-measure-execution-demo/)](https://www.ncqa.org/videos/ncqa-digital-measure-execution-demo/) |
 | **3** | Read [[Digital HEDIS® Reporting Guidance](https://www.ncqa.org/blog/ncqa-shares-new-guidance-for-digital-hedis-reporting/)](https://www.ncqa.org/blog/ncqa-shares-new-guidance-for-digital-hedis-reporting/) and [[Data Quality blog](https://www.ncqa.org/blog/improving-hedis-data-quality-in-a-digital-world/)](https://www.ncqa.org/blog/improving-hedis-data-quality-in-a-digital-world/) |
-| **4** | Review [[CQL Basics for Users](https://claude.ai/chat/Getting-Started#-cql-user-path)](Getting-Started#-cql-user-path) |
+| **4** | Review [Getting Started with CQL](Getting-Started-With-Clinical-Quality-Language) |
 | **5** | Explore [[NCQA Digital HEDIS® Directory](https://www.ncqa.org/ncqa-digital-hedis-directory/)](https://www.ncqa.org/ncqa-digital-hedis-directory/) for implementation examples |
 
 ### CQL Developer Track - Working with HEDIS® Logic
@@ -423,11 +424,10 @@ For detailed implementation steps, see the [[DCS Customer Handbook](https://wpcd
 
 | Step | Resources |
 |:---:|:---|
-| **1** | Complete [[Getting Started - CQL User Path](https://claude.ai/chat/Getting-Started#-cql-user-path)](Getting-Started#-cql-user-path) |
-| **2** | Review [[NCQA HEDIS® IG](https://build.fhir.org/ig/ncqa/hedis-ig/)](https://build.fhir.org/ig/ncqa/hedis-ig/) for FHIR/CQL patterns |
-| **3** | Study HEDIS® measure CQL examples in DCS |
-| **4** | Learn [[CQL Authoring Patterns](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Authoring-Patterns) |
-| **5** | Join [[CQL community chat](https://chat.fhir.org/#narrow/stream/179220-cql)](https://chat.fhir.org/#narrow/stream/179220-cql) |
+| **1** | Complete [Getting Started with CQL](Getting-Started-with-Clinical-Quality-Language) |
+| **2** | [Request HEDIS® IG](https://www.ncqa.org/hedis-core-implementation-guide-request/)  |
+| **3** | [Study HEDIS® IG](https://www.ncqa.org/videos/hedis-core-implementation-guide-walkthrough/) and review measure CQL examples in DCS |
+| **4** | Join [CQL community chat](https://chat.fhir.org/#narrow/stream/179220-cql)](https://chat.fhir.org/#narrow/stream/179220-cql) |
 
 ---
 
@@ -449,11 +449,11 @@ HEDIS® digital measures use CQL to express clinical logic. As a HEDIS® impleme
 - Population criteria (initial population, denominator, numerator, exclusions)
 
 **Start Here:**
-1. [[Getting Started Guide](https://claude.ai/chat/Getting-Started)](Getting-Started) - Choose "CQL User Path"
-2. [[Introduction to CQL](https://www.ncqa.org/resources/intro-to-cql/)](https://www.ncqa.org/resources/intro-to-cql/)
-3. [[CQL and CQL Engines: The Basics](https://www.ncqa.org/resources/clinical-quality-language-and-cql-engines-the-basics/)](https://www.ncqa.org/resources/clinical-quality-language-and-cql-engines-the-basics/)
-4. [[CQL Cheat Sheet](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/CheatSheet/CQL%20Cheat%20Sheet.pdf)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/CheatSheet/CQL%20Cheat%20Sheet.pdf)
-5. [[Cooking with CQL Examples](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples)](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples)
+1. [[Getting Started Guide](Getting-Started-With-Clinical-Quality-Language) - Choose "CQL User Path"
+2. [Introduction to CQL](https://www.ncqa.org/resources/intro-to-cql/)
+3. [CQL and CQL Engines: The Basics](https://www.ncqa.org/resources/clinical-quality-language-and-cql-engines-the-basics/)
+4. [CQL Cheat Sheet](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/blob/master/Source/CheatSheet/CQL%20Cheat%20Sheet.pdf)
+5. [Cooking with CQL Examples](https://github.com/cqframework/CQL-Formatting-and-Usage-Wiki/wiki/Cooking-with-CQL-Examples)
 
 ### Working with HEDIS® FHIR Data
 
@@ -472,11 +472,12 @@ HEDIS® digital measures use CQL to express clinical logic. As a HEDIS® impleme
 - Coverage
 
 **Resources:**
-- [[DCS Customer Handbook](https://wpcdn.ncqa.org/www-prod/NCQA1289-0425-Digital-Content-Services-Customer-Handbook.pdf)](https://wpcdn.ncqa.org/www-prod/NCQA1289-0425-Digital-Content-Services-Customer-Handbook.pdf) - Section on FHIR requirements
-- [[HEDIS® Implementation Guide Overview](https://www.ncqa.org/resources/hedis-ig-resource-page/)](https://www.ncqa.org/resources/hedis-ig-resource-page/)
-- [[HEDIS® Core IG Request Form](https://www.ncqa.org/hedis-core-implementation-guide-request/)](https://www.ncqa.org/hedis-core-implementation-guide-request/)
-- [[Fundamentals of FHIR in HEDIS®](https://www.ncqa.org/resources/fundamentals-of-fhir-in-hedis-with-firely/)](https://www.ncqa.org/resources/fundamentals-of-fhir-in-hedis-with-firely/)
-- [[US Core Implementation Guide](http://hl7.org/fhir/us/core/)](http://hl7.org/fhir/us/core/)
+- [DCS Customer Handbook](https://wpcdn.ncqa.org/www-prod/NCQA1289-0425-Digital-Content-Services-Customer-Handbook.pdf) - Section on FHIR requirements
+- [HEDIS® Implementation Guide Overview](https://www.ncqa.org/resources/hedis-ig-resource-page/)
+- [HEDIS® Core IG Request Form](https://www.ncqa.org/hedis-core-implementation-guide-request/)
+- [Fundamentals of FHIR in HEDIS®](https://www.ncqa.org/resources/fundamentals-of-fhir-in-hedis-with-firely/)
+- [US Core Implementation Guide](http://hl7.org/fhir/us/core/)
+- [CARIN Blue Button](https://build.fhir.org/ig/HL7/carin-bb/)
 
 ---
 
@@ -485,14 +486,14 @@ HEDIS® digital measures use CQL to express clinical logic. As a HEDIS® impleme
 ### Get Help
 
 - **NCQA Support:** Contact through your DCS customer relationship
-- **CQL Questions:** [[chat.fhir.org #cql](https://chat.fhir.org/#narrow/stream/179220-cql)](https://chat.fhir.org/#narrow/stream/179220-cql)
-- **FHIR Questions:** [[chat.fhir.org #implementers](https://chat.fhir.org/#narrow/stream/179166-implementers)](https://chat.fhir.org/#narrow/stream/179166-implementers)
+- **CQL Questions:** [chat.fhir.org #cql](https://chat.fhir.org/#narrow/stream/179220-cql)
+- **FHIR Questions:** [chat.fhir.org #implementers](https://chat.fhir.org/#narrow/stream/179166-implementers)
 
 ### Stay Connected
 
-- **NCQA Updates:** [[Digital Quality Transition page](https://www.ncqa.org/digital-quality-transition/)](https://www.ncqa.org/digital-quality-transition/)
-- **Webinars:** [[NCQA Videos](https://www.ncqa.org/videos/)](https://www.ncqa.org/videos/)
-- **Community:** [[NCQA Digital HEDIS® Directory](https://www.ncqa.org/ncqa-digital-hedis-directory/)](https://www.ncqa.org/ncqa-digital-hedis-directory/)
+- **NCQA Updates:** [Digital Quality Transition page](https://www.ncqa.org/digital-quality-transition/)
+- **Webinars:** [NCQA Videos](https://www.ncqa.org/videos/)
+- **Community:** [[NCQA Digital HEDIS® Directory](https://www.ncqa.org/ncqa-digital-hedis-directory/)
 
 ---
 
@@ -500,10 +501,11 @@ HEDIS® digital measures use CQL to express clinical logic. As a HEDIS® impleme
 
 Depending on your role, you may also find these hubs useful:
 
-- **[[CQL User Hub](https://claude.ai/chat/CQL-User-Hub)](CQL-User-Hub)** - For understanding CQL in implementation guides
-- **[[Measure Developer Hub](https://claude.ai/chat/Measure-Developer-Hub)](Measure-Developer-Hub)** - For authoring quality measures
-- **[[Getting Started](https://claude.ai/chat/Getting-Started)](Getting-Started)** - For CQL basics
+- **[CQL Engine Developer Hub](Engine-Developer-Hub)** - For building a CQL Engine that can be used to support CQL in multiple use cases
+- **[Clinical Data Solution Implementers Hub](Clinical-Data-Solution-Implementers)** - For understanding CQL in implementation guides
+- **[Measure Developer Hub](Measure-Developer-Hub)** - For authoring quality measures
+- **[Getting Started](Getting-Started-With-Clinical-Quality-Language)** - For CQL basics
 
 ---
 
-[[← Back to Home](https://claude.ai/chat/Home)](Home)
+[← Back to Home](Home)
