@@ -112,24 +112,12 @@ Your CQL execution engine needs to know where to find terminology. Configuration
 
 ---
 
-### Development/Testing Without Production Access
+### Development/Testing Without Production Access: Example
 
 **You need: Local terminology server**
 
-**Option 1: HAPI FHIR JPA Server (easiest)**
-```bash
-# Start server
-docker run -p 8080:8080 hapiproject/hapi:latest
 
-# Load terminology
-wget https://github.com/hapifhir/hapi-fhir/releases/latest/download/hapi-fhir-cli.jar
-java -jar hapi-fhir-cli.jar upload-terminology \
-  -d r4 \
-  -t http://localhost:8080/fhir \
-  -u snomed
-```
-
-**Option 2: Snowstorm (SNOMED-focused)**
+**Snowstorm (SNOMED-focused)**
 ```bash
 docker run -d -p 8080:8080 snomedinternational/snowstorm:latest
 ```
