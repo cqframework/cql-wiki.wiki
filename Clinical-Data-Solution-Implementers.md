@@ -41,6 +41,7 @@ This HL7 implementation guide is **the foundation** for all US-based FHIR + CQL 
 ## 📚 Choose Your Implementation Path
 
 Now that you understand the foundation, pick your program:
+---
 
 ### 📊 Digital HEDIS® Implementation
 [NCQA® Digital HEDIS® Community Hub](NCQA®-Digital-HEDIS®-Community-Hub)
@@ -57,6 +58,7 @@ Now that you understand the foundation, pick your program:
 **Best if you're:** Implementing NCQA HEDIS® measures for health plan reporting
 
 ---
+
 ### 📚 Using CQL as part of Prior Authorization or other Da Vinci use cases
 
 **Coming Soon**
@@ -67,6 +69,8 @@ Now that you understand the foundation, pick your program:
 - DTR Implementation guidance
 - FHIR-based quality reporting (DEQM)
 - Hospital and ambulatory-specific patterns
+
+---
 
 
 ### 🏥 Electronic Clinical Quality Measures (eCQMs)
