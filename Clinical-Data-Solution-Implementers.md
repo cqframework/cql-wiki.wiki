@@ -9,10 +9,12 @@
 ✓ | Your Role
 -- | --
 📊 | Implementing HEDIS® digital measures at a health plan
-🏥 | Building eCQM reporting into an EHR system
+📚 | Using CQL as part of Prior Authorization or other Da Vinci use cases
+🏥 | Building eCQM reporting for EHR system
 🌍 | Deploying WHO SMART Guidelines for public health
 🔗 | Supporting quality measurement at an HIE
 💼 | Creating value-based care platforms with quality logic
+
 
 
 
