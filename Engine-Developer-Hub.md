@@ -4,7 +4,7 @@
 <p>Welcome to the Engine Developer community! This section is for those implementing CQL execution engines, building parsers, and developing supporting infrastructure.</p>
 <hr>
 <h2>New to CQL Engine Development?</h2>
-<p><strong><a href="https://github.com/cqframework/cql-wiki/wiki/Getting-Started-with-Clinical-Quality-Language/">→ Start with Getting Started Guide</a></strong> - Understand CQL architecture and set up your environment</p>
+<p><strong>→ Start with <a href="https://github.com/cqframework/cql-wiki/wiki/Getting-Started-with-Clinical-Quality-Language/">Getting Started with Clinical Quality Language</a></strong> - Understand CQL architecture and set up your environment</p>
 <p>Already building? Use the documentation matrix below to find what you need.</p>
 <hr>
 <h2>Documentation Matrix</h2>
