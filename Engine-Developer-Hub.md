@@ -25,6 +25,7 @@ Study and contribute to existing CQL engines:
 
 - **[Java CQL Engine](https://github.com/cqframework/clinical-reasoning)** - Reference implementation in Java
 - **[.NET CQL SDK](https://github.com/FirelyTeam/firely-cql-sdk)** - Implementation for .NET
+- **[JavaScript CQL Execution Framework](https://github.com/cqframework/clinical_quality_language/wiki/Community-Projects#javascript-execution-engine)** - Reference implementation in JavaScript
 
 ### Essential Specifications
 
